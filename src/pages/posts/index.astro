@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { formatDate } from '../../lib/format';
+
+const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+---
+<Base
+  title="Posts | Ian Flores"
+  description="Writing from Ian Flores Siaca about software, infrastructure, and product work."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <h1 class="page-head__title">Posts</h1>
+    </header>
+    <ul class="entry-list">
+      {posts.map((post) => (
+        <li class="entry">
+          <time class="entry__when" datetime={post.data.pubDate.toISOString()}>
+            {formatDate(post.data.pubDate)}
+          </time>
+          <div>
+            <h2 class="entry__title"><a href={`/posts/${post.id}`}>{post.data.title}</a></h2>
+            {post.data.description && <p class="entry__note">{post.data.description}</p>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>

@@ -1,0 +1,73 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectAccount from '../../components/ProjectAccount.astro';
+import { getCollection } from 'astro:content';
+import { families } from '../../lib/families';
+
+const allProjects = await getCollection('projects');
+
+const grouped = families
+  .map((family) => ({
+    ...family,
+    items: allProjects
+      .filter((p) => p.data.category === family.id)
+      .sort((a, b) => a.data.order - b.data.order),
+  }))
+  .filter((group) => group.items.length > 0);
+---
+<Base
+  title="Projects | Ian Flores"
+  description="Open-source work by Ian Flores Siaca: Kubernetes operators for the Posit Team stack, and faster numerical code for R and Python."
+>
+  <nav class="thumbs" aria-label="Families">
+    <ul>
+      {grouped.map((family) => (
+        <li>
+          <a class:list={['thumbs__tab', `fam-${family.id}`]} href={`#${family.id}`}>{family.label}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+  <div class="wrap">
+    <header class="page-head">
+      <h1 class="page-head__title">Projects</h1>
+      <p class="page-head__lede">
+        Open-source work, grouped by family.
+      </p>
+    </header>
+
+    {grouped.map((family) => (
+      <section class:list={['family', `fam-${family.id}`]} id={family.id}>
+        <h2 class="family__title">{family.label}</h2>
+        <ul class="account-list">
+          {family.items.map((project) => (
+            <li>
+              <ProjectAccount
+                slug={project.id}
+                title={project.data.title}
+                description={project.data.description}
+                repo={project.data.repo}
+                language={project.data.language}
+              />
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+  <script>
+    const tabs = Array.from(document.querySelectorAll<HTMLAnchorElement>('.thumbs__tab'));
+    const byId = new Map(tabs.map((tab) => [tab.hash.slice(1), tab]));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          tabs.forEach((tab) => tab.removeAttribute('aria-current'));
+          byId.get(entry.target.id)?.setAttribute('aria-current', 'true');
+        }
+      },
+      { rootMargin: '-35% 0px -60% 0px' },
+    );
+    document.querySelectorAll('section.family').forEach((section) => observer.observe(section));
+  </script>
+</Base>

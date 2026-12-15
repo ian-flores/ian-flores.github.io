@@ -1,0 +1,67 @@
+/* Daylight: lichen paper, green-black ink. */
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --ground:       #F1F2EA;
+  --plate:        #E5E8DB;
+  --ink:          #1B2621;
+  --ink-soft:     #4E5B53;
+  --rule:         #C6CCBC;
+  --link:         #234F3A;
+  --focus:        #1B2621;
+  --grain:        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 0.9 -0.2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-opacity: 0.11;
+
+  --fam-posit-infra:   #2A5A43; /* forest */
+  --fam-r-cran:        #36478A; /* indigo */
+  --fam-data-bayesian: #7C5D0C; /* ochre */
+  --fam-games:         #74407A; /* plum */
+  --fam-misc:          #2B6069; /* teal */
+}
+
+/* Night. */
+[data-theme='dark'] {
+  color-scheme: dark;
+  --ground:       #121916;
+  --plate:        #0B100E;
+  --ink:          #E4E7DA;
+  --ink-soft:     #A7B2A6;
+  --rule:         #2F3B35;
+  --link:         #9AD3B0;
+  --focus:        #E4E7DA;
+  --grain:        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.9 -0.2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-opacity: 0.07;
+
+  --fam-posit-infra:   #7FC79E;
+  --fam-r-cran:        #A3B4F2;
+  --fam-data-bayesian: #DDB95C;
+  --fam-games:         #D7A0D8;
+  --fam-misc:          #7FC6D2;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --ground:       #121916;
+    --plate:        #0B100E;
+    --ink:          #E4E7DA;
+    --ink-soft:     #A7B2A6;
+    --rule:         #2F3B35;
+    --link:         #9AD3B0;
+    --focus:        #E4E7DA;
+    --grain:        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.9 -0.2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+    --grain-opacity: 0.07;
+
+    --fam-posit-infra:   #7FC79E;
+    --fam-r-cran:        #A3B4F2;
+    --fam-data-bayesian: #DDB95C;
+    --fam-games:         #D7A0D8;
+    --fam-misc:          #7FC6D2;
+  }
+}
+
+.fam-posit-infra   { --fam: var(--fam-posit-infra); }
+.fam-r-cran        { --fam: var(--fam-r-cran); }
+.fam-data-bayesian { --fam: var(--fam-data-bayesian); }
+.fam-games         { --fam: var(--fam-games); }
+.fam-misc          { --fam: var(--fam-misc); }

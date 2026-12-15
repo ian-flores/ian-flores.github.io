@@ -1,0 +1,20 @@
+---
+// Renders a mailto link without the address in the HTML. The address is
+// stored base64-encoded and assembled in the browser to deter scrapers.
+interface Props {
+  label?: string;
+}
+
+const { label } = Astro.props;
+const encoded = Buffer.from('iflores.siaca@hey.com').toString('base64');
+---
+<a href="#" data-email={encoded} data-email-label={label}>{label ?? 'email'}</a>
+
+<script is:inline>
+  document.querySelectorAll('[data-email]').forEach(function (a) {
+    var addr = atob(a.getAttribute('data-email'));
+    a.setAttribute('href', 'mailto:' + addr);
+    if (!a.hasAttribute('data-email-label')) a.textContent = addr;
+    a.removeAttribute('data-email');
+  });
+</script>

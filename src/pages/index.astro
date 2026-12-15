@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectAccount from '../components/ProjectAccount.astro';
+import EmailLink from '../components/EmailLink.astro';
+import { getCollection } from 'astro:content';
+import { byFamily } from '../lib/families';
+import { formatDate } from '../lib/format';
+
+const allProjects = (await getCollection('projects')).sort(byFamily);
+const featuredProjects = allProjects.filter((p) => p.data.featured);
+
+const recentPosts = (await getCollection('posts', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+---
+<Base>
+  <div class="wrap">
+    <section class="intro">
+      <h1 class="intro__headline">
+        Ian Flores Siaca builds the platforms data science teams run on, from Kubernetes
+        operators to GPU clusters.
+      </h1>
+      <p class="intro__lede">
+        Principal Software Engineer at <a href="https://posit.co">Posit PBC</a>, on the
+        Platform Governance team. Most of what I build is open source: the operator and
+        test suite behind Posit's managed service, and faster numerical code for R and
+        Python.
+      </p>
+      <p class="intro__links">
+        <a href="https://github.com/ian-flores">GitHub</a>
+        <a href="https://linkedin.com/in/ian-flores-siaca">LinkedIn</a>
+        <EmailLink label="Email" />
+      </p>
+    </section>
+
+    <section class="block">
+      <header class="block__head">
+        <h2 class="block__title">Selected projects</h2>
+        <a class="block__more" href="/projects">All projects</a>
+      </header>
+      <ul class="account-list">
+        {featuredProjects.map((p) => (
+          <li>
+            <ProjectAccount
+              slug={p.id}
+              title={p.data.title}
+              description={p.data.description}
+              repo={p.data.repo}
+              language={p.data.language}
+            />
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="block">
+      <header class="block__head">
+        <h2 class="block__title">Writing</h2>
+        <a class="block__more" href="/posts">All posts</a>
+      </header>
+      <ul class="entry-list">
+        {recentPosts.map((post) => (
+          <li class="entry">
+            <time class="entry__when" datetime={post.data.pubDate.toISOString()}>
+              {formatDate(post.data.pubDate)}
+            </time>
+            <h3 class="entry__title"><a href={`/posts/${post.id}`}>{post.data.title}</a></h3>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</Base>

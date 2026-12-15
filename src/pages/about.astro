@@ -1,0 +1,240 @@
+---
+import Base from '../layouts/Base.astro';
+import EmailLink from '../components/EmailLink.astro';
+
+const path = [
+  {
+    when: '2026–',
+    role: 'Principal Software Engineer',
+    org: 'Posit PBC',
+    note: 'Platform Governance for Posit Team.',
+  },
+  {
+    when: '2024–26',
+    role: 'Senior Software Engineer',
+    org: 'Posit PBC',
+    note: 'Maintained team-operator, the Kubernetes operator that runs Posit Team Dedicated, and got it open-sourced. Wrote vip, now the standard check for every Posit Team install. Owned the OpenTelemetry rollout for Posit Workbench.',
+  },
+  {
+    when: '2024',
+    role: 'Staff DevOps Engineer',
+    org: 'Voltron Data',
+    note: 'Cut Google Cloud compute spend 18% and built the analytics that showed the team its cloud costs in real time.',
+  },
+  {
+    when: '2022–24',
+    role: 'Senior DevOps Engineer',
+    org: 'Voltron Data',
+    note: 'Led a team of five running the on-premise GPU clusters: roughly 80 A100s on an InfiniBand fabric. Maintained the autoscaling GitHub Actions runners on Kubernetes and added ARM and CUDA support.',
+    link: { label: 'the runner infrastructure', href: 'https://github.com/voltrondata-labs/gha-controller-infra' },
+  },
+  {
+    when: '2020–22',
+    role: 'Solutions Engineer',
+    org: 'RStudio (now Posit)',
+    note: 'Deployed the enterprise products for more than 150 customers, on-premises and in the cloud.',
+  },
+  {
+    when: '2020',
+    role: 'Data Science Education Intern',
+    org: 'RStudio',
+    note: 'Co-created Glosario with The Carpentries, a glossary of data science terms now in 26 languages. Worked on a study of how data scientists and students catch errors in analyses.',
+    link: { label: 'the paper', href: '#papers' },
+  },
+  {
+    when: '2019–20',
+    role: 'Data Scientist',
+    org: 'Jumping Rivers',
+    note: 'Automated training VMs with Packer, Ansible, and GitLab CI. Deployed RStudio and JupyterHub on AWS with Terraform.',
+  },
+  {
+    when: '2018',
+    role: 'Information Systems Consultant',
+    org: 'Puerto Rico Institute of Statistics',
+    note: 'Built an open-source app for exploring government spending. Cut Violent Death Reporting System reports from 6 hours to 15 minutes with R Markdown.',
+  },
+  {
+    when: '2016',
+    role: 'Eco-Informatics Intern',
+    org: 'National Ecological Observatory Network',
+    note: 'Built an open-source app for visualizing where and when animals show up across the continental US.',
+  },
+];
+
+const education = [
+  {
+    when: '2018–19',
+    role: 'Master of Data Science',
+    org: 'University of British Columbia',
+    note: 'MDS International Scholarship. Capstone with Greg Wilson and RStudio: using graph embeddings to model how people version code on GitHub.',
+  },
+  {
+    when: '2013–18',
+    role: 'B.S., Integrative Biology',
+    org: 'University of Puerto Rico',
+    note: 'Research on bat mobility in urban spaces, the spatial distribution of malaria, and deep-learning species classification.',
+    link: { label: 'the malaria paper', href: '#papers' },
+  },
+];
+
+const papers = [
+  {
+    when: '2022',
+    title: 'Identifying individual and spatial drivers of heterogeneous transmission and virulence of malaria in Caribbean anoles',
+    authors: 'John M. Toohey, Luisa Otero, Ian G. Flores Siaca, and Miguel A. Acevedo',
+    venue: 'Ecosphere 13(12): e4297',
+    doi: '10.1002/ecs2.4297',
+    href: 'https://doi.org/10.1002/ecs2.4297',
+  },
+  {
+    when: '2022',
+    title: '“Looks Okay to Me”: A Study of Best Practice in Data Analysis Code Review',
+    authors: 'Amal Abdel-Ghani, Kelly Bodwin, Amelia McNamara, Allison Theobold, and Ian Flores Siaca',
+    venue: 'Proceedings of the 11th International Conference on Teaching Statistics (ICOTS11), Rosario, Argentina',
+    doi: '10.52041/iase.icots11.T8I1',
+    // The DOI resolves to iase-web.org, which no longer hosts the PDF; link the working mirror.
+    href: 'https://fpce.uc.pt/iase-web/icots/11/proceedings/pdfs/ICOTS11_257_BODWIN.pdf',
+  },
+];
+
+const elsewhere = [
+  {
+    label: 'R vs Python for Data Science',
+    where: 'Data Umbrella webinar (video)',
+    href: 'https://www.youtube.com/watch?v=5c4cb6kvJGE',
+  },
+  {
+    label: 'Announcing Glosario',
+    where: 'The Carpentries blog, 2020',
+    href: 'https://carpentries.org/blog/2020/07/announcing-glosario/',
+  },
+  {
+    label: 'Certified Trainer profile',
+    where: 'RStudio Education (English & Spanish)',
+    href: 'https://education.rstudio.com/trainers/people/flores_siaca+ian/',
+  },
+];
+---
+<Base
+  title="About | Ian Flores"
+  description="Ian Flores Siaca: Principal Software Engineer at Posit PBC. Kubernetes operators, GPU infrastructure, and open-source tools for R and Python."
+>
+  <article class="wrap about">
+    <header class="page-head">
+      <h1 class="page-head__title">About</h1>
+    </header>
+
+    <div class="prose">
+      <p>
+        I'm a Principal Software Engineer at <a href="https://posit.co">Posit PBC</a>, on
+        the Platform Governance team.
+      </p>
+
+      <p>
+        I didn't start in infrastructure. I studied biology in Puerto Rico, where I
+        worked on animal acoustics and on mapping malaria in lizards. That got me into
+        statistics, and statistics got me a data science master's at UBC. After that I
+        spent years helping people run R and Python in places where it's hard: government
+        agencies, pharma, and locked-down enterprise networks. Somewhere in there I
+        noticed I liked the servers more than the models.
+      </p>
+
+      <p>
+        At Voltron Data I led a team of five running on-premise GPU clusters, roughly 80
+        A100s on an InfiniBand fabric. Then I came back to Posit for two years on Posit
+        Team Dedicated, our managed service. I maintained
+        <a href="/projects/team-operator"><code>team-operator</code></a>, the Kubernetes
+        operator that runs it, and got it open-sourced. I also wrote
+        <a href="/projects/vip"><code>vip</code></a>, the test suite that checks every
+        install.
+      </p>
+
+      <p>
+        On my own time I work on
+        <a href="/projects#data-bayesian">making numerical code faster</a> in R and
+        Python.
+      </p>
+
+      <p>
+        I work and teach in English and Spanish. If you're building Kubernetes operators,
+        R tooling, or infrastructure for data teams, write to me.
+      </p>
+    </div>
+
+    <section class="record">
+      <h2 class="record__title">Work</h2>
+      <ol class="chrono">
+        {path.map((item) => (
+          <li class="chrono__item">
+            <span class="chrono__when">{item.when}</span>
+            <div>
+              <p class="chrono__role">{item.role}, <span class="chrono__org">{item.org}</span></p>
+              <p class="chrono__note">
+                {item.note}
+                {item.link && <> <a href={item.link.href}>See {item.link.label}</a>.</>}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="record">
+      <h2 class="record__title">Education</h2>
+      <ol class="chrono">
+        {education.map((item) => (
+          <li class="chrono__item">
+            <span class="chrono__when">{item.when}</span>
+            <div>
+              <p class="chrono__role">{item.role}, <span class="chrono__org">{item.org}</span></p>
+              <p class="chrono__note">
+                {item.note}
+                {item.link && <> <a href={item.link.href}>See {item.link.label}</a>.</>}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="record" id="papers">
+      <h2 class="record__title">Papers</h2>
+      <ol class="chrono">
+        {papers.map((item) => (
+          <li class="chrono__item">
+            <span class="chrono__when">{item.when}</span>
+            <p class="citation">
+              {item.authors}.
+              <a href={item.href} target="_blank" rel="noopener noreferrer">{item.title}</a>.
+              <cite>{item.venue}</cite>.
+              <span class="citation__doi">doi:{item.doi}</span>
+            </p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="record">
+      <h2 class="record__title">Elsewhere</h2>
+      <ul class="chrono">
+        {elsewhere.map((item) => (
+          <li class="chrono__item chrono__item--plain">
+            <p class="chrono__role">
+              <a href={item.href} target="_blank" rel="noopener noreferrer">{item.label}</a>
+            </p>
+            <p class="chrono__note">{item.where}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="record">
+      <h2 class="record__title">Contact</h2>
+      <p class="contact">
+        <EmailLink />
+        <a href="https://github.com/ian-flores">github.com/ian-flores</a>
+        <a href="https://linkedin.com/in/ian-flores-siaca">LinkedIn</a>
+      </p>
+    </section>
+  </article>
+</Base>

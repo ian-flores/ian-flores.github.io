@@ -1,0 +1,22 @@
+---
+interface Props {
+  slug: string;
+  title: string;
+  description: string;
+  repo: string;
+  language?: string;
+}
+
+const { slug, title, description, repo, language } = Astro.props;
+const repoLabel = repo.replace('https://github.com/', '');
+---
+<article class="account">
+  <div class="account__body">
+    <h3 class="account__name"><a href={`/projects/${slug}`}>{title}</a></h3>
+    <p class="account__desc">{description}</p>
+  </div>
+  <p class="account__meta">
+    {language && <span>{language}</span>}
+    <a href={repo} target="_blank" rel="noopener noreferrer">{repoLabel}</a>
+  </p>
+</article>

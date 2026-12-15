@@ -1,0 +1,54 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { familyLabel } from '../../lib/families';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+const repoLabel = project.data.repo.replace('https://github.com/', '');
+---
+<Base title={`${project.data.title} | Ian Flores`} description={project.data.description}>
+  <article class="wrap species">
+    <header class="page-head">
+      <h1 class="page-head__title species__name">{project.data.title}</h1>
+      <p class="page-head__lede">{project.data.description}</p>
+    </header>
+
+    <div class="species__record">
+      <dl class="facts">
+        <div>
+          <dt>Family</dt>
+          <dd>
+            <a href={`/projects#${project.data.category}`}>{familyLabel(project.data.category)}</a>
+          </dd>
+        </div>
+        {project.data.language && (
+          <div>
+            <dt>Language</dt>
+            <dd>{project.data.language}</dd>
+          </div>
+        )}
+        <div>
+          <dt>Repository</dt>
+          <dd>
+            <a href={project.data.repo} target="_blank" rel="noopener noreferrer">{repoLabel}</a>
+          </dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <p class="back"><a href="/projects">All projects</a></p>
+  </article>
+</Base>
